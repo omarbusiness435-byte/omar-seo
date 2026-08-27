@@ -1,6 +1,65 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<style>
+a.myBtn {
+    position: fixed;
+    z-index: 1111111111111111111;
+    bottom: 100px;
+    right: 22px;
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* الهالة الخضراء المتحركة */
+a.myBtn::before {
+    content: "";
+    position: absolute;
+    width: 58px;
+    height: 58px;
+    background: #25D366;
+    border-radius: 50%;
+    opacity: 0.35;
+    animation: whatsappPulse 2s infinite;
+    z-index: -1;
+}
+
+a.myBtn img {
+    width: 40px;
+    height: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Animation */
+@keyframes whatsappPulse {
+    0% {
+        transform: scale(0.8);
+        opacity: 0.45;
+    }
+    70% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+</style>
+
+<a href="https://api.whatsapp.com/send/?phone=201559192165&text=%D8%A7%D8%B1%D9%8A%D8%AF%20%D8%A7%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%83%D8%AB%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A7%D9%84%20SEO%20%D8%9F"
+   class="myBtn"
+   target="_blank"
+   rel="noopener">
+    <img src="https://cdn-icons-png.flaticon.com/512/3670/3670051.png"
+         alt="WhatsApp"
+         width="40"
+         height="40">
+</a>
   <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
