@@ -317,7 +317,7 @@ a.myBtn img {
   animation:whatsappGlow 3.2s ease-in-out infinite;
   transition:transform .15s ease, box-shadow .2s ease, background .2s ease;
 }
-    .whatsapp-btn::before{
+.whatsapp-btn::before{
   content:"";
   position:absolute;
   top:0;
@@ -339,12 +339,10 @@ a.myBtn img {
   50%      { box-shadow:0 8px 28px -6px rgba(203,163,92,.55); }
 }
   .whatsapp-btn:hover{background:var(--gold-bright);box-shadow:0 10px 30px -8px rgba(203,163,92,.55);transform:translateY(-1px);}
-    .whatsapp-btn > *{
+  .whatsapp-btn > *{
   position:relative;
   z-index:1;
 }
-    .whatsapp-btn{animation:none;}
-.whatsapp-btn::before{animation:none;}
   .whatsapp-btn:active{transform:translateY(0);}
   .whatsapp-btn svg{width:19px;height:19px;fill:#1a1408;}
 
@@ -632,6 +630,8 @@ a.myBtn img {
   @media (prefers-reduced-motion: reduce){
     .hero-graph path{animation:none;stroke-dashoffset:0;}
     .hero-graph circle{animation:none;opacity:1;}
+    .whatsapp-btn{animation:none;}
+    .whatsapp-btn::before{animation:none;}
     *{transition:none !important;}
   }
 </style>
