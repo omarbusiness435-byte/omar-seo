@@ -298,22 +298,53 @@ a.myBtn img {
   .field-error-msg{color:#e0897a;font-size:12px;margin-top:6px;display:none;}
   .field.error .field-error-msg{display:block;}
 
-  .whatsapp-btn{
-    width:100%;
-    display:flex;align-items:center;justify-content:center;gap:10px;
-    background:var(--gold);
-    color:#1a1408;
-    border:none;
-    border-radius:10px;
-    padding:14px 18px;
-    font-family:var(--font-body);
-    font-weight:600;
-    font-size:15px;
-    cursor:pointer;
-    margin-top:6px;
-    transition:transform .15s ease, box-shadow .2s ease, background .2s ease;
-  }
+.whatsapp-btn{
+  width:100%;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  background:var(--gold);
+  color:#1a1408;
+  border:none;
+  border-radius:10px;
+  padding:14px 18px;
+  font-family:var(--font-body);
+  font-weight:600;
+  font-size:15px;
+  cursor:pointer;
+  margin-top:6px;
+  position:relative;
+  overflow:hidden;
+  z-index:0;
+  animation:whatsappGlow 3.2s ease-in-out infinite;
+  transition:transform .15s ease, box-shadow .2s ease, background .2s ease;
+}
+    .whatsapp-btn::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-60%;
+  width:35%;
+  height:100%;
+  background:linear-gradient(115deg, transparent, rgba(255,255,255,.5), transparent);
+  transform:skewX(-18deg);
+  animation:whatsappSheen 3.8s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes whatsappSheen{
+  0%   { left:-60%; }
+  28%  { left:130%; }
+  100% { left:130%; }
+}
+@keyframes whatsappGlow{
+  0%, 100% { box-shadow:0 4px 14px -6px rgba(203,163,92,.25); }
+  50%      { box-shadow:0 8px 28px -6px rgba(203,163,92,.55); }
+}
   .whatsapp-btn:hover{background:var(--gold-bright);box-shadow:0 10px 30px -8px rgba(203,163,92,.55);transform:translateY(-1px);}
+    .whatsapp-btn > *{
+  position:relative;
+  z-index:1;
+}
+    .whatsapp-btn{animation:none;}
+.whatsapp-btn::before{animation:none;}
   .whatsapp-btn:active{transform:translateY(0);}
   .whatsapp-btn svg{width:19px;height:19px;fill:#1a1408;}
 
